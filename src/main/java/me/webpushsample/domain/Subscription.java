@@ -13,6 +13,14 @@ public class Subscription {
     private String p256dh;
     private String auth;
 
+    protected Subscription() {}
+
+    public Subscription(String endpoint, String p256dh, String auth) {
+        this.endpoint = endpoint;
+        this.p256dh = p256dh;
+        this.auth = auth;
+    }
+
     public Long getId() {
         return id;
     }
