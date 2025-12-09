@@ -1,24 +1,21 @@
 package me.webpushsample.controller.dto;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.Map;
 
+@Setter
+@Getter
 public class PushSubscriptionRequest {
     private String endpoint;
     private Map<String, String> keys;
 
-    public Map<String, String> getKeys() {
-        return keys;
-    }
-
-    public void setKeys(Map<String, String> keys) {
-        this.keys = keys;
-    }
-
-    public String getEndpoint() {
-        return endpoint;
-    }
-
-    public void setEndpoint(String endpoint) {
-        this.endpoint = endpoint;
+    @Override
+    public String toString() {
+        return "PushSubscriptionRequest{" +
+                "endpoint='" + endpoint + '\'' +
+                ", keys=" + keys +
+                '}';
     }
 }

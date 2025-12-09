@@ -1,21 +1,24 @@
 package me.webpushsample.controller;
 
+import lombok.extern.slf4j.Slf4j;
 import me.webpushsample.controller.dto.PushSubscriptionRequest;
 import me.webpushsample.controller.dto.VapidPublicKey;
 import me.webpushsample.domain.Subscription;
 import me.webpushsample.service.WebPushService;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-@RestController("/push")
+import java.security.NoSuchAlgorithmException;
+import java.security.NoSuchProviderException;
+import java.security.spec.InvalidKeySpecException;
+import java.util.Base64;
+
+@Slf4j
+@RestController
+@RequestMapping("/push")
 public class WebPushController {
 
     private final WebPushService webPushService;
-    @Value("${vapid.key.public}")
-    private String VAPID_PUBLIC_KEY;
 
     public WebPushController(WebPushService webPushService) {
         this.webPushService = webPushService;
@@ -23,6 +26,7 @@ public class WebPushController {
 
     @PostMapping("/subscribe")
     public void subscribe(@RequestBody PushSubscriptionRequest subscriptionRequest) {
+        log.info("Subscribing to webpush subscription {}", subscriptionRequest);
         webPushService.subscribe(new Subscription(
                 subscriptionRequest.getEndpoint(),
                 subscriptionRequest.getKeys().get("p256dh"),
@@ -32,6 +36,13 @@ public class WebPushController {
 
     @GetMapping("/vapidPublicKey")
     public VapidPublicKey getVapidPublicKey() {
-        return new VapidPublicKey(VAPID_PUBLIC_KEY);
+        return new VapidPublicKey(webPushService.getVapidPublicKey());
+    }
+
+    @PostMapping("/send")
+    public void sendPushMessage(@RequestBody String message) throws Exception {
+        log.info("Sending push message: {}", message);
+        webPushService.send(message);
+
     }
 }

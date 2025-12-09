@@ -27,6 +27,10 @@ VAPID는 그 자체로 푸쉬 서버에게 자신을 알리는 ID가 됨과 동�
 
 ```groovy
     implementation 'nl.martijndwars:web-push:5.1.2'
+    implementation 'org.apache.httpcomponents:httpcore:4.4.14'
+    implementation 'org.bitbucket.b_c:jose4j:0.9.6'
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.83'
+
 ```
 
 ```mermaid
@@ -155,5 +159,45 @@ sequenceDiagram
 실제로 1번부터 차근차근 해보자.
 
 푸쉬 서버에게서 받은 구독 정보는 다음과 같았다.
+
 ![img.png](img.png)
 
+이제 백엔드에서 이 구독정보를 가지고 푸쉬 알림을 보내보자.
+
+라이브러리는 위에서 언급한 `nl.martijndwars:web-push` 를 사용한다.
+
+> https://github.com/web-push-libs/webpush-java
+
+해당 라이브러리의 README를 참고하며 API를 확인했다.
+
+![img_1.png](img_1.png)
+
+그래서 대강 이렇게 PushService를 정의해주고
+
+![img_2.png](img_2.png)
+
+다음과 같이 send 메소드를 우겨넣었다.
+
+![img_3.png](img_3.png)
+
+그런데 크롬에서 정상 응답을 받을 수 없었다.
+
+
+로그를 찍어보니 403 오류를 받고 있었고, VAPID 공개 키가 정상적으로 인코딩되지 않았다는 메시지가 있었다.
+
+![img_9.png](img_9.png)
+
+내 코드에 아무리 봐도 문제가 없어 보였고, codex에게 코드 리뷰를 부택해도 문제가 없어, 결국 라이브러리 이슈를 찾아보게 되었다.
+
+![img_5.png](img_5.png)
+
+관련된 이슈를 찾을 수 있었다.
+
+![img_6.png](img_6.png)
+
+![img_4.png](img_4.png)
+
+그 결과 성공 응답을 받았고, 정상적으로 알림을 받을 수 있었다!
+
+![img_7.png](img_7.png)
+![img_8.png](img_8.png)
