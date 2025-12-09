@@ -20,8 +20,14 @@ repositories {
 
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-jpa'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    implementation 'nl.martijndwars:web-push:5.1.2'
+
+    implementation 'com.h2database:h2'
+    implementation 'mysql:mysql-connector-j'
 }
 
 tasks.named('test') {

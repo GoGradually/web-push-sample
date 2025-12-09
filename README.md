@@ -25,7 +25,7 @@
     - cilents.openWindow() 로 특정 URL 열기
 
 
-구현: [WebPush.md](WebPush.md)
+구현: [WebPush.md](docs/web-push/WebPush.md)
 
 ---
 
@@ -48,4 +48,4 @@
 - 토픽, 그룹 전송 개념 도입
 
 
-구현: [FCMToken.md](FCMToken.md)
+구현: [FCMToken.md](docs/fcm/FCMToken.md)
