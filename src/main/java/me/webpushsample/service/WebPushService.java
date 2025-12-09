@@ -47,7 +47,7 @@ public class WebPushService {
                     sub,
                     message
             );
-            HttpResponse response = pushService.send(notification);
+            HttpResponse response = pushService.send(notification, Encoding.AES128GCM);
             log.info("Push message sent with status code: {}", response.getStatusLine().getStatusCode());
             log.info("Response: {}", response);
             String body = response.getEntity() != null ? EntityUtils.toString(response.getEntity()) : "";
