@@ -160,7 +160,7 @@ sequenceDiagram
 
 푸쉬 서버에게서 받은 구독 정보는 다음과 같았다.
 
-![img.png](img.png)
+![img.png](구독%20정보.png)
 
 이제 백엔드에서 이 구독정보를 가지고 푸쉬 알림을 보내보자.
 
@@ -170,34 +170,40 @@ sequenceDiagram
 
 해당 라이브러리의 README를 참고하며 API를 확인했다.
 
-![img_1.png](img_1.png)
+![img_1.png](README.png)
 
 그래서 대강 이렇게 PushService를 정의해주고
 
-![img_2.png](img_2.png)
+![img_2.png](bean%20정의.png)
 
 다음과 같이 send 메소드를 우겨넣었다.
 
-![img_3.png](img_3.png)
+![img_3.png](send%20메소드%20-%201차.png)
 
 그런데 크롬에서 정상 응답을 받을 수 없었다.
 
 
 로그를 찍어보니 403 오류를 받고 있었고, VAPID 공개 키가 정상적으로 인코딩되지 않았다는 메시지가 있었다.
 
-![img_9.png](img_9.png)
+![img_9.png](에러%20로그.png)
 
 내 코드에 아무리 봐도 문제가 없어 보였고, codex에게 코드 리뷰를 부택해도 문제가 없어, 결국 라이브러리 이슈를 찾아보게 되었다.
 
-![img_5.png](img_5.png)
+![img_5.png](이슈%201.png)
 
 관련된 이슈를 찾을 수 있었다.
 
-![img_6.png](img_6.png)
+![img_6.png](이슈%202.png)
 
-![img_4.png](img_4.png)
+해당 이슈에 따르면, AESGCM 방식은 표준이 아니고, 이에 따라 크롬이 해당 대칭 키 암호화 방식을 "조용히 제거"했고, 
+
+따라서 인코딩(암호화) 방식을 AES128GCM으로 설정해야 한다고 한다.
+
+그래서 코드를 다음과 같이 수정했다.
+
+![img_4.png](코드%20수정.png)
 
 그 결과 성공 응답을 받았고, 정상적으로 알림을 받을 수 있었다!
 
-![img_7.png](img_7.png)
-![img_8.png](img_8.png)
+![img_7.png](성공%20로그.png)
+![img_8.png](알람%20도착.png)
